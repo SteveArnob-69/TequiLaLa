@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tequilala | Premium POS System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-image: url('tequilala_bg.png');">
+    <div class="bg-overlay"></div>
+
+    <header>
+        <div class="logo">Tequila-la</div>
+        <div class="subtitle">Mexican Bar & Grill</div>
+    </header>
+
+    <div class="container">
+        <!-- Menu Section -->
+        <main>
+            <div class="search-container">
+                <input type="text" id="menu-search" placeholder="Search menu items (e.g. Nachos, Tequila)...">
+            </div>
+
+            <div class="categories" id="category-tabs">
+                <button class="category-btn active" data-category="all">All Items</button>
+                <button class="category-btn" data-category="Drinks & Beverages">Drinks</button>
+                <button class="category-btn" data-category="Cooked Food">Food</button>
+                <button class="category-btn" data-category="Chakna">Chakna</button>
+                <button class="category-btn" data-category="Combo Meals">Combos</button>
+            </div>
+
+            <div class="menu-grid" id="menu-items-container">
+                <!-- Items will be injected by JS -->
+            </div>
+        </main>
+
+        <!-- Sidebar Section -->
+        <aside class="sidebar">
+            <!-- Duty Status Panel -->
+            <div class="glass-panel duty-section">
+                <div class="cart-title">Staff Duty</div>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <select id="staff-select" class="staff-select" style="margin-bottom: 0;">
+                        <option value="" disabled selected>Select Staff Member</option>
+                    </select>
+                    <button id="add-staff-btn" class="qty-btn" style="width: 45px; height: 45px; font-size: 1.5rem;">+</button>
+                </div>
+                <div class="duty-status">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="status-text">OFF DUTY</span>
+                </div>
+
+                <!-- Stats Display -->
+                <div class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 15px 0; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                    <div style="text-align: center;">
+                        <p style="font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase;">Season</p>
+                        <p id="stat-season" style="font-size: 0.9rem; font-weight: 800; color: var(--secondary);">0h 0m</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <p style="font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase;">Week</p>
+                        <p id="stat-week" style="font-size: 0.9rem; font-weight: 800; color: var(--secondary);">0h 0m</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <p style="font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase;">Life</p>
+                        <p id="stat-lifetime" style="font-size: 0.9rem; font-weight: 800; color: var(--secondary);">0h 0m</p>
+                    </div>
+                </div>
+
+                <button id="duty-toggle" class="btn btn-primary">Go On Duty</button>
+            </div>
+
+            <!-- Cart Panel -->
+            <div class="glass-panel">
+                <div class="cart-title">
+                    Current Order
+                    <span style="font-size: 0.8rem; font-family: 'Outfit'; cursor: pointer; color: var(--text-dim);" onclick="clearCart()">Clear All</span>
+                </div>
+                
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items injected by JS -->
+                    <p style="text-align: center; color: var(--text-dim); margin-top: 20px;">Your cart is empty</p>
+                </div>
+
+                <div class="discount-section">
+                    <label class="discount-label">Apply Discount (%)</label>
+                    <input type="number" id="discount-input" class="discount-input" min="0" max="100" value="0">
+                </div>
+
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal-amount">$0</span>
+                    </div>
+                    <div class="total-row" id="discount-row" style="display: none; color: var(--primary);">
+                        <span>Discount (<span id="discount-percent">0</span>%)</span>
+                        <span id="discount-amount">-$0</span>
+                    </div>
+                    <div class="total-row" style="margin-top: 10px;">
+                        <span>TOTAL</span>
+                        <span class="total-amount" id="total-amount">$0</span>
+                    </div>
+                </div>
+
+                <button id="send-bill" class="btn btn-secondary" style="margin-top: 20px;">Receipt</button>
+                <button id="custom-item-btn" class="btn btn-primary" style="margin-top: 10px; background: var(--glass); border: 1px solid var(--primary);">+ Custom Item</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Receipt Modal (Hidden by default) -->
+    <div class="receipt-modal" id="receipt-modal">
+        <div class="receipt-content">
+            <div class="receipt-text" id="receipt-text"></div>
+            <button class="btn btn-primary" onclick="closeReceipt()" style="margin-top: 20px; border-radius: 0;">Close Receipt</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
