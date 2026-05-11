@@ -1,17 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Bungee&display=swap');
 
 :root {
-    --primary: #ccff00; /* Neon Yellow */
-    --secondary: #ccff00; /* Neon Yellow */
+    --primary: #ffff00; /* Bright Yellow */
+    --secondary: #ffff00; /* Bright Yellow */
     --accent: #ffffff;
     --bg-dark: #000000;
     --card-bg: rgba(0, 0, 0, 0.9);
-    --glass: rgba(204, 255, 0, 0.05);
-    --glass-border: rgba(204, 255, 0, 0.15);
+    --glass: rgba(255, 255, 0, 0.05);
+    --glass-border: rgba(255, 255, 0, 0.15);
     --text-main: #ffffff;
     --text-dim: #909090;
     --shadow: 0 0 30px rgba(0, 0, 0, 0.5);
-    --neon-glow: 0 0 10px rgba(204, 255, 0, 0.5), 0 0 20px rgba(204, 255, 0, 0.3);
+    --neon-glow: 0 0 10px rgba(255, 255, 0, 0.5), 0 0 20px rgba(255, 255, 0, 0.3);
 }
 
 * {
@@ -69,7 +69,7 @@ header {
     font-family: 'Bungee', cursive;
     font-size: 3.5rem;
     color: var(--primary);
-    text-shadow: 0 0 10px rgba(204, 255, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.4);
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.8), 0 0 20px rgba(255, 255, 0, 0.4);
     letter-spacing: 4px;
     text-transform: uppercase;
 }
@@ -186,7 +186,7 @@ header {
 
 .menu-item:hover {
     transform: translateY(-5px);
-    background: rgba(204, 255, 0, 0.1);
+    background: rgba(255, 255, 0, 0.1);
     border-color: var(--primary);
     box-shadow: var(--neon-glow);
 }
@@ -264,7 +264,7 @@ header {
     margin-top: 20px;
     padding-top: 20px;
     border-top: 2px solid var(--primary);
-    box-shadow: 0 -10px 20px -10px rgba(204, 255, 0, 0.2);
+    box-shadow: 0 -10px 20px -10px rgba(255, 255, 0, 0.2);
 }
 
 .total-row {
@@ -355,7 +355,7 @@ header {
 
 .status-dot.online {
     background: var(--primary);
-    box-shadow: 0 0 15px rgba(204, 255, 0, 0.8);
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.8);
 }
 
 /* Modal / Receipt View */
