@@ -1,16 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Bungee&display=swap');
 
 :root {
-    --primary: #ff2d75; /* Vibrant Pink */
-    --secondary: #ffea00; /* Neon Yellow */
-    --accent: #00e5ff; /* Cyan Accent */
-    --bg-dark: #0a0a0a;
-    --card-bg: rgba(20, 20, 20, 0.85);
-    --glass: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary: #ccff00; /* Neon Yellow */
+    --secondary: #ccff00; /* Neon Yellow */
+    --accent: #ffffff;
+    --bg-dark: #000000;
+    --card-bg: rgba(0, 0, 0, 0.9);
+    --glass: rgba(204, 255, 0, 0.05);
+    --glass-border: rgba(204, 255, 0, 0.15);
     --text-main: #ffffff;
-    --text-dim: #b0b0b0;
-    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    --text-dim: #909090;
+    --shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    --neon-glow: 0 0 10px rgba(204, 255, 0, 0.5), 0 0 20px rgba(204, 255, 0, 0.3);
 }
 
 * {
@@ -25,9 +26,22 @@ body {
     color: var(--text-main);
     min-height: 100vh;
     overflow-x: hidden;
-    background-attachment: fixed;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('tequilala_bg.png');
     background-size: cover;
     background-position: center;
+    background-attachment: fixed;
+    filter: blur(8px) brightness(0.6);
+    z-index: -2;
 }
 
 /* Background Overlay */
@@ -37,7 +51,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(10, 10, 10, 0.9) 0%, rgba(20, 5, 20, 0.7) 100%);
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
     z-index: -1;
 }
 
@@ -53,10 +67,10 @@ header {
 
 .logo {
     font-family: 'Bungee', cursive;
-    font-size: 3rem;
-    color: var(--secondary);
-    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
-    letter-spacing: 2px;
+    font-size: 3.5rem;
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.4);
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
 
@@ -120,7 +134,7 @@ header {
 .search-container input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 15px rgba(255, 45, 117, 0.3);
+    box-shadow: var(--neon-glow);
 }
 
 /* Category Tabs */
@@ -146,9 +160,9 @@ header {
 
 .category-btn.active {
     background: var(--primary);
-    color: white;
+    color: black;
     border-color: var(--primary);
-    box-shadow: 0 0 15px var(--primary);
+    box-shadow: var(--neon-glow);
 }
 
 /* Menu Grid */
@@ -172,8 +186,9 @@ header {
 
 .menu-item:hover {
     transform: translateY(-5px);
-    background: rgba(255, 45, 117, 0.1);
+    background: rgba(204, 255, 0, 0.1);
     border-color: var(--primary);
+    box-shadow: var(--neon-glow);
 }
 
 .menu-item h3 {
@@ -249,6 +264,7 @@ header {
     margin-top: 20px;
     padding-top: 20px;
     border-top: 2px solid var(--primary);
+    box-shadow: 0 -10px 20px -10px rgba(204, 255, 0, 0.2);
 }
 
 .total-row {
@@ -279,12 +295,12 @@ header {
 
 .btn-primary {
     background: var(--primary);
-    color: white;
+    color: black;
 }
 
 .btn-primary:hover {
-    box-shadow: 0 0 20px var(--primary);
-    filter: brightness(1.1);
+    box-shadow: var(--neon-glow);
+    filter: brightness(1.2);
 }
 
 .btn-secondary {
@@ -293,7 +309,8 @@ header {
 }
 
 .btn-secondary:hover {
-    box-shadow: 0 0 20px var(--secondary);
+    box-shadow: var(--neon-glow);
+    filter: brightness(1.2);
 }
 
 /* Duty Toggle */
@@ -305,12 +322,19 @@ header {
 
 .staff-select {
     width: 100%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--glass-border);
+    background: var(--primary);
+    border: 1px solid var(--primary);
     padding: 12px;
     border-radius: 10px;
-    color: white;
+    color: black;
+    font-weight: 800;
     margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.staff-select option {
+    background: black;
+    color: var(--primary);
 }
 
 .duty-status {
@@ -325,12 +349,13 @@ header {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #ff4b2b;
+    background: #ff0055;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
 }
 
 .status-dot.online {
-    background: #00e676;
-    box-shadow: 0 0 10px #00e676;
+    background: var(--primary);
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.8);
 }
 
 /* Modal / Receipt View */

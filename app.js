@@ -46,7 +46,10 @@ let dutyStartTime = null;
 let currentStaff = "";
 let discountPercent = 0;
 let staffStats = JSON.parse(localStorage.getItem('tequilala_stats')) || {};
-let staffList = JSON.parse(localStorage.getItem('tequilala_staff')) || ["Steve", "Arnob"];
+let staffList = (JSON.parse(localStorage.getItem('tequilala_staff')) || []).filter(name => {
+    const n = name.toLowerCase();
+    return n !== "steve" && n !== "arnob" && n !== "steve arnob";
+});
 
 const WEBHOOKS = {
     ON_DUTY: "https://discord.com/api/webhooks/1503036806655119592/HI3qiKwHDhe19Ex8xuMgIDdAzEkLDCYGDIx3FwL01Bk0CfoBlg7mnWAlAUQ0ZfvsGNoC",
@@ -135,7 +138,7 @@ function setupEventListeners() {
                 username: "Tequila-la | System",
                 embeds: [{
                     title: "👤 New Staff Added",
-                    color: 0x00e5ff,
+                    color: 0xccff00,
                     description: `**${name}** has been added to the Tequila-la staff roster.`,
                     footer: { text: "Tequila-la Management" },
                     timestamp: new Date()
